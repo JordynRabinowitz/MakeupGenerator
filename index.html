@@ -32,7 +32,7 @@ fieldset{margin-inline:0}
 const $=s=>document.querySelector(s),modal=$('dialog'),gift=JSON.parse($('#data').textContent)
 const heart='<svg viewBox="0 0 24 24"><path d="M12 21C-8 8 6-2 12 7 18-2 32 8 12 21Z"/></svg>',arrow='<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20m-7-7 7 7-7 7"/></svg>'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const sample={title:'Rosy Glow',description:'My pink shimmer look, from skin prep to the last mist of setting spray.',time:'Step by step',note:'I wish we could get ready together every morning. Until then, here’s my favorite look, step by step, just for you.',signature:'Love, Jordyn',img:'cover.jpg',steps:[
+const sample={title:'Rosy Glow',description:'My pink shimmer look, from skin prep to a swipe of mauve gloss.',time:'Step by step',note:'I wish we could get ready together every morning. Until then, here’s my favorite look, step by step, just for you.',signature:'Love, Jordyn',img:'cover.jpg',steps:[
  {
   "title": "Hydrate",
   "product": "ROVECTIN Hyaluronic Essence Serum",
@@ -616,7 +616,7 @@ const sample={title:'Rosy Glow',description:'My pink shimmer look, from skin pre
   "product": "Urban Decay All Nighter Matte Setting Spray",
   "shade": "",
   "where": "Whole face",
-  "how": "I finish with a mist of setting spray over the whole look.",
+  "how": "I mist the matte setting spray all over my face and let it dry before I do my lips.",
   "img": "",
   "size": 7,
   "color": "#9774ac",
@@ -659,10 +659,25 @@ const sample={title:'Rosy Glow',description:'My pink shimmer look, from skin pre
    }
   ],
   "url": "https://www.google.com/search?q=Urban%20Decay%20All%20Nighter%20Matte%20Setting%20Spray%20"
+ },
+ {
+  "title": "Add mauve gloss",
+  "product": "Lip gloss",
+  "shade": "Rosy mauve",
+  "where": "Upper and lower lips",
+  "how": "I finish with a swipe of shiny mauve lip gloss over the Mocha lip stain I blended earlier. I like a shade with a little brown in it that still looks pink on my lips.",
+  "img": "",
+  "size": 5,
+  "color": "#a45469",
+  "marks": [
+   {"points": "85,148 94,145 100,147 106,145 115,148", "width": 4},
+   {"points": "88,151 95,153 100,154 105,153 112,151", "width": 6}
+  ],
+  "url": "https://www.google.com/search?q=rosy+mauve+high+shine+lip+gloss"
  }
 ]}
 let look=gift||sample,draft
-if(!gift)try{look=JSON.parse(localStorage.rosyRoutine1)||sample}catch{}
+if(!gift&&new URLSearchParams(location.search).get('routine')==='saved')try{look=JSON.parse(localStorage.rosyRoutine1)||sample}catch{}
 const num=i=>String(i+1).padStart(2,'0'),buy=s=>/^https?:\/\//i.test(s.url)?'<a class="link" target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+(s.url.includes('google.com/search')||s.url.includes('amazon.com/s?')?'Find product':'View product')+' <svg class="arrow external" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg></a>':''
 const strokes=(width,...paths)=>paths.map(points=>({width,points}))
 const presets=[
