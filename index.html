@@ -25,12 +25,12 @@ dialog{color:inherit;background:#fffaf7;border:0;width:min(92%,550px);max-height
 .pair figcaption span{display:block}
 .tile .mini{position:absolute;width:29%;right:4%;bottom:4%;border-radius:50%;background:#fffaf4;box-shadow:0 2px 10px #73382522;overflow:hidden}
 fieldset{margin-inline:0}
-.tile>.face{height:100%;width:82%;padding-top:8%}.tile{background:linear-gradient(145deg,#fff3e8,#f8ded8)}.card:nth-child(3n+2) .tile{background:#f6e4e8}.card:nth-child(3n) .tile{background:#f7e8da}.pair .productInfo{align-self:center}.productInfo strong{font:normal clamp(18px,4vw,25px)/1.1 Georgia}.productInfo span{margin:10px auto}.tagNumber{font:italic 21px Georgia}.card{min-width:0}.card svg{flex-shrink:0}.pair{align-items:center}.ink{pointer-events:none}</style></head><body>
+.tile>.face{height:100%;width:82%;padding-top:8%}.tile{background:linear-gradient(145deg,#fff3e8,#f8ded8)}.card:nth-child(3n+2) .tile{background:#f6e4e8}.card:nth-child(3n) .tile{background:#f7e8da}.pair .productInfo{align-self:center}.productInfo strong{font:normal clamp(18px,4vw,25px)/1.1 Georgia}.productInfo span{margin:10px auto}.tagNumber{font:italic 21px Georgia}.card{min-width:0}.card svg{flex-shrink:0}.pair{align-items:center}.ink{pointer-events:none}.arrow{stroke:#fff;stroke-width:2}.card .arrow,.arrow.external{background:#772842;border-radius:50%;width:26px;height:26px;padding:5px}.arrow.external{width:20px;height:20px;padding:4px;margin-left:3px;vertical-align:middle}</style></head><body>
 <script type="application/json" id="data">null</script>
 <main></main><dialog></dialog>
 <script id="app">
 const $=s=>document.querySelector(s),modal=$('dialog'),gift=JSON.parse($('#data').textContent)
-const heart='<svg viewBox="0 0 24 24"><path d="M12 21C-8 8 6-2 12 7 18-2 32 8 12 21Z"/></svg>',arrow='<svg viewBox="0 0 24 24"><path d="M2 12h20m-7-7 7 7-7 7"/></svg>'
+const heart='<svg viewBox="0 0 24 24"><path d="M12 21C-8 8 6-2 12 7 18-2 32 8 12 21Z"/></svg>',arrow='<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20m-7-7 7 7-7 7"/></svg>'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sample={title:'Rosy Glow',description:'My pink shimmer look, from skin prep to the last mist of setting spray.',time:'Step by step',note:'I wish we could get ready together every morning. Until then, here’s my favorite look, step by step, just for you.',signature:'Love, Jordyn',img:'cover.jpg',steps:[
  {
@@ -663,7 +663,7 @@ const sample={title:'Rosy Glow',description:'My pink shimmer look, from skin pre
 ]}
 let look=gift||sample,draft
 if(!gift)try{look=JSON.parse(localStorage.rosyRoutine1)||sample}catch{}
-const num=i=>String(i+1).padStart(2,'0'),buy=s=>/^https?:\/\//i.test(s.url)?'<a class="link" target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+(s.url.includes('google.com/search')||s.url.includes('amazon.com/s?')?'Find product':'View product')+' ↗</a>':''
+const num=i=>String(i+1).padStart(2,'0'),buy=s=>/^https?:\/\//i.test(s.url)?'<a class="link" target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+(s.url.includes('google.com/search')||s.url.includes('amazon.com/s?')?'Find product':'View product')+' <svg class="arrow external" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg></a>':''
 const strokes=(width,...paths)=>paths.map(points=>({width,points}))
 const presets=[
  strokes(13,'100,52 100,62','100,92 100,119','70,123 84,132','130,123 116,132','100,166 100,169'),
