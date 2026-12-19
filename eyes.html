@@ -12,10 +12,11 @@
 <dialog aria-label="Eye tutorial"></dialog>
 <script>
 const looks=[
-['Soft Rosé','Easy · 5 min','My usual look • Natasha Denona Mini Rose palette, white Infallible Grip liner and a fluffy brush.',
+['Soft Rosé','Easy · 5 min','My usual look • Natasha Denona Mini Rose palette, white Infallible Grip liner, MCoBeauty Highlight and Glow and a fluffy brush.',
 ['lower','ffffff','White liner','Trace a fine line just below the lower lashes.'],
 ['wash','c18e79','Matte nude','Start on the lid, blend through the crease and sweep out toward the brow. I use this for coverage since I skip concealer here.'],
-['center','eb88ac','Pink shimmer','Tap a little shimmer onto the center of the lid with your fingertip. Keep it sheer.']],
+['pink','eb88ac','Pink shimmer','Smudge a sheer layer across the entire lid, from the inner edge to the outer corner and up to the crease.'],
+['pearl','fff7db','Inner-corner highlight','After mascara, use a fingertip to tap the lighter shade at the inner corner and just onto the lid. This is the eye highlight in step 16 of the routine.']],
 ['Champagne Glow','Easy · 5 min','Neutral palette, fluffy brush and a small angled brush.',
 ['crease','9e786b','Soft taupe','Sweep back and forth through the crease with a relaxed grip.'],
 ['lid','efd39a','Champagne','Press shimmer across the movable lid with a flat brush.'],
@@ -47,6 +48,8 @@ const looks=[
 ['line','241d23','Black and charcoal','Draw a thin upper lash line in black. Smudge charcoal over it and extend slightly outward.'],
 ['inner','f5dcae','Champagne','Finish with just a touch of shimmer at the inner corner.']]]
 const paths={
+pink:['M30 84 Q88 30 166 52 L155 68 Q89 41 30 84Z','M40 63 Q86 23 157 42'],
+pearl:['M30 84 Q38 73 57 65','M17 53 L31 72',10],
 wash:['M30 76 Q82 18 174 47 L152 71 Q86 51 30 84Z','M64 56 Q101 28 150 40'],
 crease:['M36 72 Q91 22 167 51','M49 54 Q96 19 157 37',11],
 lid:['M31 83 Q78 30 163 61 L153 72 Q89 46 31 83Z','M49 61 Q100 31 147 50'],
