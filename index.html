@@ -25,7 +25,7 @@ dialog{color:inherit;background:#fffaf7;border:0;width:min(92%,550px);max-height
 .pair figcaption span{display:block}
 .tile .mini{position:absolute;width:29%;right:4%;bottom:4%;border-radius:50%;background:#fffaf4;box-shadow:0 2px 10px #73382522;overflow:hidden}
 fieldset{margin-inline:0}
-.tile>.face{height:100%;width:82%;padding-top:8%}.tile{background:linear-gradient(145deg,#fff3e8,#f8ded8)}.card:nth-child(3n+2) .tile{background:#f6e4e8}.card:nth-child(3n) .tile{background:#f7e8da}.pair .productInfo{align-self:center}.productInfo strong{font:normal clamp(18px,4vw,25px)/1.1 Georgia}.productInfo span{margin:10px auto}.tagNumber{font:italic 21px Georgia}.card{min-width:0}.card svg{flex-shrink:0}.pair{align-items:center}.ink{pointer-events:none}.btn .arrow,.arrow.external{stroke:#fff;stroke-width:2}.arrow.external{background:#772842;border-radius:50%;width:20px;height:20px;padding:4px;margin-left:3px;vertical-align:middle}</style></head><body>
+.tile>.face{height:100%;width:82%;padding-top:8%}.tile{background:linear-gradient(145deg,#fff3e8,#f8ded8)}.card:nth-child(3n+2) .tile{background:#f6e4e8}.card:nth-child(3n) .tile{background:#f7e8da}.pair .productInfo{align-self:center}.productInfo strong{font:normal clamp(18px,4vw,25px)/1.1 Georgia}.productInfo span{margin:10px auto}.tagNumber{font:italic 21px Georgia}.card{min-width:0}.card svg{flex-shrink:0}.pair{align-items:center}.ink{pointer-events:none}.btn .arrow,.arrow.external{stroke:#fff;stroke-width:2}.arrow.external{background:#772842;border-radius:50%;width:20px;height:20px;padding:4px;margin-left:3px;vertical-align:middle}@media(max-width:650px){nav div{flex-direction:column;gap:2px}}</style></head><body>
 <script type="application/json" id="data">null</script>
 <main></main><dialog></dialog>
 <script id="app">
@@ -710,15 +710,21 @@ pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer
 function render(){
 let l=look,t=esc(l.title).split(' ');document.title=l.title+' · With Love'
 $('main').innerHTML=`<div class="strip">${heart} A little makeup tutorial, just for you ${heart}</div>
-<nav><div><a href="#steps">The Steps</a><a href="#products">Products</a></div><a href="#" class="logo">With Love</a><a style="justify-self:end" href="#note">My note ${heart}</a></nav>
+<nav><div><a href="#steps">The Steps</a><a href="#products">Products</a><a href="eyes.html">Eye Looks</a></div><a href="#" class="logo">With Love</a><a style="justify-self:end" href="#note">My note ${heart}</a></nav>
 <header><div class="intro"><div class="eyebrow">${l.steps.length} step${l.steps.length===1?'':'s'} &nbsp; · &nbsp; ${esc(l.time)}</div><h1>${t.slice(0,-1).join(' ')} <i>${t.at(-1)}</i></h1><p>${esc(l.description)}</p><button class="btn" onclick="step(0)">Start tutorial ${arrow}</button></div><div class="photo"><img src="${l.img}" alt="${esc(l.title)}"></div></header>
 <section id="steps"><div class="row"><h2>The Steps</h2><a class="small link" href="#products">View all products</a></div><div class="grid">${l.steps.map((s,i)=>`<button class="card" onclick="step(${i})"><div class="tile">${s.img?`<img src="${s.img}" alt=""><div class="mini">${face(s)}</div>`:face(s)}<span class="tag">Step ${num(i)}</span></div><div class="row"><h3>${esc(s.title)}</h3>${arrow}</div><span class="small">${esc(s.product)}</span></button>`).join('')}</div></section>
 <section id="products"><h2>Products Used</h2>${l.steps.map((s,i)=>s.product&&l.steps.findIndex(v=>v.product===s.product&&v.shade===s.shade)===i?`<article>${s.img?`<img src="${s.img}" alt="">`: `<span class="tagNumber">${num(i)}</span>`}<div><strong>${esc(s.product)}</strong><br>${esc(s.shade||s.title)}</div>${buy(s)}</article>`:'').join('')}</section>
 <section id="note">${heart}<p>${esc(l.note)}</p>${esc(l.signature)}</section>`
 }
 function show(label,html){modal.innerHTML='<div class="row"><span class="eyebrow">'+label+'</span><button class="close" aria-label="Close" onclick="modal.close()">×</button></div>'+html;modal.setAttribute('aria-label',label);if(!modal.open)modal.showModal();modal.scrollTop=0}
-function step(i){let s=look.steps[i],last=i===look.steps.length-1;show('Step '+num(i)+' of '+look.steps.length,`<h2>${esc(s.title)}</h2><div class="pair"><figure class="productInfo">${s.img?`<img src="${s.img}" alt="">`:""}<figcaption><strong>${esc(s.product)}</strong><span>${esc(s.shade)}</span>${buy(s)}</figcaption></figure><figure>${face(s)}<figcaption><strong>Placement</strong><span>${esc(s.where||'')}</span></figcaption></figure></div><p>${esc(s.how)}</p><div class="row"><button onclick="${i?'step('+(i-1)+')':'modal.close()'}">${i?'Back':'Close'}</button><button class="btn" onclick="${last?"modal.close();$('#note').scrollIntoView()":'step('+(i+1)+')'}">${last?'Finish':'Next step'} ${arrow}</button></div>`)}
+function step(i){let s=look.steps[i],last=i===look.steps.length-1;show('Step '+num(i)+' of '+look.steps.length,`<h2>${esc(s.title)}</h2><div class="pair"><figure class="productInfo">${s.img?`<img src="${s.img}" alt="">`:""}<figcaption><strong>${esc(s.product)}</strong><span>${esc(s.shade)}</span>${buy(s)}</figcaption></figure><figure>${face(s)}<figcaption><strong>Placement</strong><span>${esc(s.where||'')}</span></figcaption></figure></div><p>${esc(s.how)}</p>${i===9?'<p><a class="link" href="eyes.html">Choose an eye look →</a></p>':''}<div class="row"><button onclick="${i?'step('+(i-1)+')':'modal.close()'}">${i?'Back':'Close'}</button><button class="btn" onclick="${last?"modal.close();$('#note').scrollIntoView()":'step('+(i+1)+')'}">${last?'Finish':'Next step'} ${arrow}</button></div>`)}
 render()
+function resumeLook(){
+const n=Number(location.hash.slice(6))
+if(location.hash.startsWith('#step-')&&Number.isInteger(n)&&n>0&&n<=look.steps.length)step(n-1)
+}
+resumeLook()
+window.addEventListener('hashchange',resumeLook)
 /* author */
 function mapEditor(s,i){return `<div class="map" id="map${i}"><h3>Product placement</h3>
 <div class="small">Tap for a dot or drag to show where to blend.</div>

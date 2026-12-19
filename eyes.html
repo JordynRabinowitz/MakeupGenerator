@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eye Looks · With Love</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffcf9;color:#622039;font:15px/1.5 Arial,sans-serif}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:none;background:none;padding:0}a:hover,button:hover{opacity:.78}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{display:grid;grid-template-columns:1fr auto 1fr;padding:14px 5%;font-size:14px}nav a:last-child{text-align:right}.logo{font:italic 40px Georgia;letter-spacing:-2px}header{text-align:center;background:#fae4e0;padding:46px 18px}h1,h2,h3{font:normal 36px/1.12 Georgia;letter-spacing:-1px;margin:0}h1{font-size:clamp(48px,6vw,80px);letter-spacing:-3px;margin:10px 0}header p{margin:10px auto 0;max-width:480px;font-size:16px}small,.pill{font:bold 11px Arial;letter-spacing:1.35px;text-transform:uppercase}main{width:90%;max-width:1300px;margin:38px auto 70px}#looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 24px}.look{text-align:left}.photo{display:block;width:100%;aspect-ratio:2;object-fit:cover;border-radius:5px}.look .row{margin:15px 0 9px}.look h2{font-size:clamp(24px,2vw,34px)}.colors{display:flex;gap:5px}.colors i,.shade{display:inline-block;width:19px;height:19px;border-radius:50%;background:var(--tone);border:1px solid #58202e18}.look small{font-size:10px}.kit{background:#f8eeea;border-radius:8px;padding:24px;margin-top:38px}.kit h2{font-size:28px}.kit p{margin-bottom:0}.pill{display:inline-block;background:#772842;color:white;padding:16px 21px;border-radius:40px}.foot{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:30px 0}.link{text-decoration:underline;text-underline-offset:4px}dialog{width:min(94%,650px);max-height:92dvh;border:none;color:inherit;background:#fffcf9;border-radius:12px;padding:0}dialog::backdrop{background:#42122990}body:has(dialog[open]){overflow:hidden}.bar{position:sticky;top:0;background:#fffcf9;z-index:1;padding:10px 5%}.bar button{font-size:30px;line-height:1.1;padding:3px 7px}.inside{padding:0 5% 12px}.inside h2{margin-top:18px}.lesson{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:15px;border-top:1px solid #e6cfc9;padding:20px 0}.lesson svg{width:100%}.lesson p{margin:5px 0 0}.shade{vertical-align:middle;margin-right:8px}.lesson strong{font-size:16px}footer{font-size:12px;text-align:center;margin:35px 0}
+@media(max-width:950px){#looks{grid-template-columns:1fr 1fr}}@media(max-width:620px){#looks{grid-template-columns:1fr;gap:30px}nav{font-size:12px}.logo{font-size:29px}header{padding:28px 18px}main{margin:24px auto}.lesson{font-size:14px;gap:8px}.inside h2{font-size:30px}.look h2{font-size:28px}.foot{gap:14px}.kit{padding:18px}}
+</style></head><body>
+<nav><a href="index.html#steps">← Routine</a><a class="logo" href="index.html">With Love</a><a href="index.html#products">Products</a></nav>
+<header><small>Seven looks for brown eyes</small><h1>Eye <i>Looks</i></h1><p>While your powder sets, pick a look. Follow the placement maps, then come back for brows and mascara.</p></header>
+<main><div id="looks"></div>
+<section class="kit"><h2>One kit, seven looks</h2><p>Start with a neutral palette with a matte close to your skin tone, a medium brown, espresso and champagne. Add a single accent shadow for the look you choose. A fluffy crease brush, a flat lid brush and a small angled brush cover most of the steps.</p></section>
+<div class="foot"><a class="link" href="index.html#step-10">Back to setting powder</a><a class="pill" href="index.html#step-14">Skip to brows →</a></div>
+<footer>AI-generated look references · Times are estimates for eyeshadow and liner.</footer></main>
+<dialog aria-label="Eye tutorial"></dialog>
+<script>
+const looks=[
+['Soft Rosé','Easy · 5 min','My usual look • Natasha Denona Mini Rose palette, white Infallible Grip liner and a fluffy brush.',
+['lower','ffffff','White liner','Trace a fine line just below the lower lashes.'],
+['wash','c18e79','Matte nude','Start on the lid, blend through the crease and sweep out toward the brow. I use this for coverage since I skip concealer here.'],
+['center','eb88ac','Pink shimmer','Tap a little shimmer onto the center of the lid with your fingertip. Keep it sheer.']],
+['Champagne Glow','Easy · 5 min','Neutral palette, fluffy brush and a small angled brush.',
+['crease','9e786b','Soft taupe','Sweep back and forth through the crease with a relaxed grip.'],
+['lid','efd39a','Champagne','Press shimmer across the movable lid with a flat brush.'],
+['wing','92614b','Light brown','Use the angled brush along the outer third of the upper lashes. Soften the edge.'],
+['inner','fff3d6','Ivory pearl','Tap a pinpoint of light at the inner corner.']],
+['Golden Hour','Easy · 7 min','Neutral palette, metallic copper shadow and a flat brush.',
+['crease','b46c3a','Caramel','Blend warm brown into the crease, carrying it slightly up at the outer edge.'],
+['lid','c4612e','Copper','Press copper onto the lid, stopping just below the crease.'],
+['outer','603428','Chocolate','Blend a small sideways V at the outer corner. Keep the center bright.'],
+['inner','f2c04f','Gold','Add a tiny touch of gold at the inner corner.']],
+['Mocha Latte','Easy · 6 min','Neutral matte palette, brown pencil and a pencil brush.',
+['lid','ac7656','Milk chocolate','Buff a neutral brown over the lid and soften the crease.'],
+['outer','502d25','Espresso','Build depth on the outer third in small circles.'],
+['line','412224','Brown pencil','Trace the upper lashes and smudge the edge immediately.'],
+['low','956447','Soft brown','Sweep the remaining shadow under the outer half of the lower lashes.']],
+['Plum Smoke','Medium · 10 min','Mauve and plum shadows, pink shimmer, burgundy pencil and a small blending brush.',
+['crease','ad6981','Dusty mauve','Blend through the crease and fade the edges upward.'],
+['outer','63204c','Deep plum','Tap plum into the outer V and blend inward a little at a time.'],
+['center','d99ac9','Lavender rose','Press shimmer onto the middle of the lid, overlapping the plum slightly.'],
+['line','701d3a','Burgundy','Hug the upper lashes and soften the line outward toward the brow tail.']],
+['Olive Martini','Medium · 10 min','Neutral palette, olive shimmer, forest green shadow and a flat brush.',
+['crease','976148','Warm brown','Blend a soft arc above the lid to frame the green.'],
+['lid','818134','Metallic olive','Press olive over the lid with the flat side of your brush.'],
+['outer','254931','Forest green','Deepen the outer corner and blend toward the temple.'],
+['third','dbad47','Antique gold','Pat gold across the inner third and feather the edge into the olive.']],
+['Midnight Espresso','Medium · 12 min','Neutral palette, charcoal shadow, black pencil and a small smudging brush.',
+['crease','946045','Medium brown','Blend a soft brown through the crease before adding the dark shades.'],
+['outer','432729','Dark espresso','Layer espresso over the outer half of the lid. Blend upward in small circles.'],
+['line','241d23','Black and charcoal','Draw a thin upper lash line in black. Smudge charcoal over it and extend slightly outward.'],
+['inner','f5dcae','Champagne','Finish with just a touch of shimmer at the inner corner.']]]
+const paths={
+wash:['M30 76 Q82 18 174 47 L152 71 Q86 51 30 84Z','M64 56 Q101 28 150 40'],
+crease:['M36 72 Q91 22 167 51','M49 54 Q96 19 157 37',11],
+lid:['M31 83 Q78 30 163 61 L153 72 Q89 46 31 83Z','M49 61 Q100 31 147 50'],
+center:['M76 64 Q89 38 113 58 L112 64Z','M96 21 V45',8],
+inner:['M30 83 L36 80','M17 49 L28 70',13],
+third:['M30 83 Q46 58 73 53 L73 68Z','M29 64 L62 45'],
+outer:['M104 62 Q132 59 157 70 L182 45 Q142 38 104 49Z','M124 38 L169 29'],
+wing:['M116 63 Q145 66 175 53','M119 48 L163 40',6],
+line:['M32 84 Q84 42 151 68 L176 55','M75 43 Q126 28 166 44',5],
+low:['M95 98 Q133 94 155 73','M100 111 L148 93',6],
+lower:['M32 87 Q94 115 153 72','M55 108 L128 108',4]}
+function diagram(key,color){
+const [shape,direction,w]=paths[key]
+return `<svg viewBox="0 0 200 126" role="img" aria-label="Placement and direction, inner corner on the left"><rect width="200" height="126" rx="12" fill="#f9dfcf"/>
+<path fill="#683b35" d="M34 34Q103 -7 177 28Q127 14 43 42Z"/>
+<path fill="#fffaf5" d="M30 84Q83 40 155 68Q109 116 30 84"/>
+<circle cx="94" cy="78" r="17" fill="#814528"/><circle cx="94" cy="78" r="9" fill="#311d23"/><circle cx="88" cy="72" r="4" fill="white"/>
+<g fill="none" stroke="#603138" stroke-linecap="round"><path d="M34 74Q91 25 164 52M30 84Q109 116 155 68"/><path stroke-width="3" d="M30 84Q83 40 155 68L170 60"/></g>
+<path d="${shape}" stroke="#${color}" fill="${w?'none':'#'+color}" stroke-linecap="round" stroke-width="${w||2}" opacity=".94"/>
+<path d="${direction}" fill="none" stroke="white" stroke-width="5"/><path d="${direction}" fill="none" stroke="#71243d" stroke-width="2.5" marker-end="url(#tip)"/></svg>`}
+const dialog=document.querySelector('dialog')
+const swatch=c=>`<i class="shade" style="--tone:#${c}"></i>`
+const photo=i=>`<img class="photo" src="eye${i}.jpg" alt="${looks[i][0]} makeup on a brown eye">`
+document.querySelector('#looks').innerHTML=looks.map(([name,time,kit,...steps],i)=>`<button class="look" onclick="tutorial(${i})">${photo(i)}<span class="row"><h2>${name}</h2><span class="colors">${steps.map(s=>swatch(s[1])).join('')}</span></span><small>${time} &nbsp; →</small></button>`).join('')
+function tutorial(i){
+let [name,time,kit,...steps]=looks[i]
+dialog.innerHTML=`<div class="bar row"><small>${time}</small><button aria-label="Close" onclick="dialog.close()">×</button></div><div class="inside">${photo(i)}<h2>${name}</h2><p>${kit}</p><p>The inner corner is on the left of each map. Mirror the placement on your other eye.</p>${steps.map(([key,c,label,how],j)=>`<div class="lesson">${diagram(key,c)}<div><strong>${swatch(c)}${j+1}. ${label}</strong><p>${how}</p></div></div>`).join('')}<div class="foot"><a class="pill" href="index.html#step-14">Continue to brows →</a><button class="link" onclick="dialog.close()">All looks</button></div></div>`
+dialog.showModal();dialog.scrollTop=0}
+</script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#71243d"/></marker></defs></svg></body></html>
