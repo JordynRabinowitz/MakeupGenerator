@@ -25,22 +25,645 @@ dialog{color:inherit;background:#fffaf7;border:0;width:min(92%,550px);max-height
 .pair figcaption span{display:block}
 .tile .mini{position:absolute;width:29%;right:4%;bottom:4%;border-radius:50%;background:#fffaf4;box-shadow:0 2px 10px #73382522;overflow:hidden}
 fieldset{margin-inline:0}
-</style></head><body>
+.tile>.face{height:100%;width:82%;padding-top:8%}.tile{background:linear-gradient(145deg,#fff3e8,#f8ded8)}.card:nth-child(3n+2) .tile{background:#f6e4e8}.card:nth-child(3n) .tile{background:#f7e8da}.pair .productInfo{align-self:center}.productInfo strong{font:normal clamp(18px,4vw,25px)/1.1 Georgia}.productInfo span{margin:10px auto}.tagNumber{font:italic 21px Georgia}.card{min-width:0}.card svg{flex-shrink:0}.pair{align-items:center}.ink{pointer-events:none}</style></head><body>
 <script type="application/json" id="data">null</script>
 <main></main><dialog></dialog>
 <script id="app">
 const $=s=>document.querySelector(s),modal=$('dialog'),gift=JSON.parse($('#data').textContent)
 const heart='<svg viewBox="0 0 24 24"><path d="M12 21C-8 8 6-2 12 7 18-2 32 8 12 21Z"/></svg>',arrow='<svg viewBox="0 0 24 24"><path d="M2 12h20m-7-7 7 7-7 7"/></svg>'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const sample={title:'Soft Rosy Glow',description:'Fresh skin, flushed cheeks, and a glossy lip. Here’s how I put it all together.',time:'10 minutes',note:'I wish we could get ready together every morning. Until then, here’s my favorite look, step by step, just for you.',signature:'Love, Jordyn',img:'cover.jpg',steps:[
-['Even out the base','Skin Tint','Warm a few drops between your fingers. Start at the center of your face and blend outward, keeping the edges sheer.'],
-['Add a rosy flush','Liquid Blush','Dot a little blush high on each cheek. Tap it out toward your temples with a fluffy brush, then use what’s left on the bridge of your nose.'],
-['Define the lashes','Lengthening Mascara','Wiggle the wand at the roots, then sweep up through the tips. Give the outer lashes a second pass.'],
-['Finish with gloss','Tinted Lip Gloss','Dab gloss in the center of your lips and blend toward the corners. Press your lips together once for a soft shine.']
-].map(([title,product,how],i)=>({title,product,how,where:['Center of face, then outward','High on cheeks and across nose','Upper lash line','Center of both lips'][i],img:i+'.jpg',url:'',shade:''}))}
+const sample={title:'Rosy Glow',description:'My pink shimmer look, from skin prep to the last mist of setting spray.',time:'Step by step',note:'I wish we could get ready together every morning. Until then, here’s my favorite look, step by step, just for you.',signature:'Love, Jordyn',img:'cover.jpg',steps:[
+ {
+  "title": "Hydrate",
+  "product": "ROVECTIN Hyaluronic Essence Serum",
+  "shade": "",
+  "where": "Face and neck",
+  "how": "I smooth the serum all over my face and down my neck.",
+  "img": "",
+  "size": 7,
+  "color": "#619598",
+  "marks": [
+   {
+    "points": "100,50 100,68",
+    "width": 13
+   },
+   {
+    "points": "58,119 72,137",
+    "width": 13
+   },
+   {
+    "points": "142,119 128,137",
+    "width": 13
+   },
+   {
+    "points": "100,169",
+    "width": 13
+   },
+   {
+    "points": "82,189 82,201",
+    "width": 13
+   },
+   {
+    "points": "118,189 118,201",
+    "width": 13
+   }
+  ],
+  "url": "https://www.google.com/search?q=ROVECTIN%20Hyaluronic%20Essence%20Serum%20"
+ },
+ {
+  "title": "Moisturize",
+  "product": "Dermalogica Calm Water Gel",
+  "shade": "",
+  "where": "All over the face",
+  "how": "I use water-based skincare because oilier products don’t blend as well with my makeup. I let everything settle while I do my hair, then add a tiny bit more gel just before makeup.",
+  "img": "",
+  "size": 7,
+  "color": "#6e9aaa",
+  "marks": [
+   {
+    "points": "79,59 121,59",
+    "width": 15
+   },
+   {
+    "points": "55,117 72,133",
+    "width": 15
+   },
+   {
+    "points": "145,117 128,133",
+    "width": 15
+   },
+   {
+    "points": "100,116",
+    "width": 15
+   },
+   {
+    "points": "100,170",
+    "width": 15
+   }
+  ],
+  "url": "https://www.google.com/search?q=Dermalogica%20Calm%20Water%20Gel%20"
+ },
+ {
+  "title": "Blend the tint",
+  "product": "ROSE INC Skin Enhance Luminous Tinted Serum",
+  "shade": "070",
+  "where": "Cheeks, forehead, nose, chin, ears and neck",
+  "how": "Rub two pumps between your fingers to break up the color beads. Dot it on your cheeks, forehead, nose and chin, then rub it in. I mostly skip my under-eyes so they don’t get patchy. Blend over your ears and down your neck so everything matches.",
+  "img": "",
+  "size": 7,
+  "color": "#ba774f",
+  "marks": [
+   {
+    "points": "60,122",
+    "width": 10
+   },
+   {
+    "points": "140,122",
+    "width": 10
+   },
+   {
+    "points": "100,62",
+    "width": 10
+   },
+   {
+    "points": "100,118",
+    "width": 10
+   },
+   {
+    "points": "100,171",
+    "width": 10
+   },
+   {
+    "points": "35,110",
+    "width": 10
+   },
+   {
+    "points": "165,110",
+    "width": 10
+   },
+   {
+    "points": "84,191 84,202",
+    "width": 10
+   },
+   {
+    "points": "116,191 116,202",
+    "width": 10
+   }
+  ],
+  "url": "https://www.google.com/search?q=ROSE%20INC%20Skin%20Enhance%20Luminous%20Tinted%20Serum%20070"
+ },
+ {
+  "title": "Soften the lip line",
+  "product": "Palladio Beauty Lip Stain",
+  "shade": "Mocha",
+  "where": "Around the lip border",
+  "how": "I outline my lips, then dab the stain inward with my fingertips to soften the edges.",
+  "img": "",
+  "size": 7,
+  "color": "#864632",
+  "marks": [
+   {
+    "points": "81,148 94,143 100,145 106,143 119,148 110,155 100,158 90,155 81,148",
+    "width": 2
+   }
+  ],
+  "url": "https://www.amazon.com/s?k=Palladio%20Beauty%20Lip%20Stain%20Mocha"
+ },
+ {
+  "title": "Sculpt the nose",
+  "product": "Palladio Beauty Lip Stain",
+  "shade": "Mocha",
+  "where": "Sides of the upper bridge, above the tip and underneath",
+  "how": "I use the same stain for subtle contour. Draw a short line on either side of the bridge near the inner corners of your eyes. Add a little line just above the tip and a touch underneath the nose. Blend the lines out.",
+  "img": "",
+  "size": 7,
+  "color": "#864632",
+  "marks": [
+   {
+    "points": "90,93 92,108",
+    "width": 3
+   },
+   {
+    "points": "110,93 108,108",
+    "width": 3
+   },
+   {
+    "points": "96,119 104,119",
+    "width": 3
+   },
+   {
+    "points": "96,132 104,132",
+    "width": 3
+   }
+  ],
+  "url": "https://www.amazon.com/s?k=Palladio%20Beauty%20Lip%20Stain%20Mocha"
+ },
+ {
+  "title": "Lift the blush",
+  "product": "Rare Beauty Soft Pinch Liquid Blush",
+  "shade": "Grateful",
+  "where": "One dot below each outer eye corner and a tiny dot on the nose",
+  "how": "Wet a beauty blender with warm water and squeeze it firmly until barely damp. Use the big, rounded end in little circles. Blend up toward the brows and out toward the hairline. On the nose, blend outward and slightly down.",
+  "img": "",
+  "size": 7,
+  "color": "#d52943",
+  "marks": [
+   {
+    "points": "51,113",
+    "width": 7
+   },
+   {
+    "points": "149,113",
+    "width": 7
+   },
+   {
+    "points": "100,124",
+    "width": 3
+   }
+  ],
+  "url": "https://www.google.com/search?q=Rare%20Beauty%20Soft%20Pinch%20Liquid%20Blush%20Grateful"
+ },
+ {
+  "title": "Place concealer",
+  "product": "Rare Beauty Liquid Touch Brightening Concealer",
+  "shade": "160C",
+  "where": "Inner and outer under-eyes, nose, forehead, mouth corners and chin",
+  "how": "Place a thicker dot under each inner corner over the eye bag and a smaller one at each outer corner. Dot the nose tip and draw a line along the bridge. From each nostril, draw diagonally toward the eye. Add two short lines in the middle of your forehead, one from each mouth corner toward the cheekbone, and a spot on the center of your chin.",
+  "img": "",
+  "size": 7,
+  "color": "#c18b52",
+  "marks": [
+   {
+    "points": "82,107",
+    "width": 7
+   },
+   {
+    "points": "118,107",
+    "width": 7
+   },
+   {
+    "points": "52,105",
+    "width": 4
+   },
+   {
+    "points": "148,105",
+    "width": 4
+   },
+   {
+    "points": "100,125",
+    "width": 4
+   },
+   {
+    "points": "100,98 100,116",
+    "width": 4
+   },
+   {
+    "points": "86,131 74,119",
+    "width": 4
+   },
+   {
+    "points": "114,131 126,119",
+    "width": 4
+   },
+   {
+    "points": "95,73 95,62",
+    "width": 4
+   },
+   {
+    "points": "105,73 105,62",
+    "width": 4
+   },
+   {
+    "points": "79,149 66,139",
+    "width": 4
+   },
+   {
+    "points": "121,149 134,139",
+    "width": 4
+   },
+   {
+    "points": "100,171",
+    "width": 4
+   }
+  ],
+  "url": "https://www.google.com/search?q=Rare%20Beauty%20Liquid%20Touch%20Brightening%20Concealer%20160C"
+ },
+ {
+  "title": "Brighten and blend",
+  "product": "Rare Beauty Liquid Touch Brightening Concealer",
+  "shade": "160C",
+  "where": "Under the eyes and around the nose",
+  "how": "With the small tip of the damp sponge, tap very lightly at the inner corners. Work up and out along the high cheekbones toward the hairline. Blend around each nostril and diagonally up toward the center of the eye to brighten the space in between.",
+  "img": "",
+  "size": 7,
+  "color": "#be8248",
+  "marks": [
+   {
+    "points": "82,107 67,113 51,106 40,93",
+    "width": 5
+   },
+   {
+    "points": "118,107 133,113 149,106 160,93",
+    "width": 5
+   },
+   {
+    "points": "88,131 82,126 69,112",
+    "width": 5
+   },
+   {
+    "points": "112,131 118,126 131,112",
+    "width": 5
+   }
+  ],
+  "url": "https://www.google.com/search?q=Rare%20Beauty%20Liquid%20Touch%20Brightening%20Concealer%20160C"
+ },
+ {
+  "title": "Reverse contour",
+  "product": "Rare Beauty Liquid Touch Brightening Concealer",
+  "shade": "160C",
+  "where": "Nose, forehead, chin and lower edge of each cheekbone",
+  "how": "Tap the nose tip without disturbing the contour. Keep the bridge straight as you blend up into the forehead, then blend the center of the chin. From each mouth corner, blend toward the ear along the cheekbone. Switch to the big end and lightly tap out and up to soften the line.",
+  "img": "",
+  "size": 7,
+  "color": "#be8248",
+  "marks": [
+   {
+    "points": "100,125",
+    "width": 5
+   },
+   {
+    "points": "100,116 100,65",
+    "width": 5
+   },
+   {
+    "points": "100,171",
+    "width": 5
+   },
+   {
+    "points": "79,149 60,135 43,117",
+    "width": 5
+   },
+   {
+    "points": "121,149 140,135 157,117",
+    "width": 5
+   }
+  ],
+  "url": "https://www.google.com/search?q=Rare%20Beauty%20Liquid%20Touch%20Brightening%20Concealer%20160C"
+ },
+ {
+  "title": "Press in powder",
+  "product": "Rare Beauty Always an Optimist Soft Radiance Setting Powder",
+  "shade": "Light",
+  "where": "Everywhere you applied concealer",
+  "how": "Press loose powder into a flat powder puff. Pat lightly over the concealer, following the same blending directions, especially up under the eyes. I let the powder sit while I do my eyes.",
+  "img": "",
+  "size": 7,
+  "color": "#cc9967",
+  "marks": [
+   {
+    "points": "81,108 66,112 50,105",
+    "width": 8
+   },
+   {
+    "points": "119,108 134,112 150,105",
+    "width": 8
+   },
+   {
+    "points": "86,130 75,118",
+    "width": 8
+   },
+   {
+    "points": "114,130 125,118",
+    "width": 8
+   },
+   {
+    "points": "100,123 100,95",
+    "width": 8
+   },
+   {
+    "points": "94,68 106,68",
+    "width": 8
+   },
+   {
+    "points": "78,149 51,127",
+    "width": 8
+   },
+   {
+    "points": "122,149 149,127",
+    "width": 8
+   },
+   {
+    "points": "100,171",
+    "width": 8
+   }
+  ],
+  "url": "https://www.google.com/search?q=Rare%20Beauty%20Always%20an%20Optimist%20Soft%20Radiance%20Setting%20Powder%20Light"
+ },
+ {
+  "title": "Line the eyes",
+  "product": "L’Oréal Paris Infallible Grip 36H Eyeliner",
+  "shade": "White",
+  "where": "Lower eye line",
+  "how": "I trace a thin line under each eye with the white liner.",
+  "img": "",
+  "size": 7,
+  "color": "#ffffff",
+  "marks": [
+   {
+    "points": "52,100 65,104 74,103 82,101",
+    "width": 3
+   },
+   {
+    "points": "148,100 135,104 126,103 118,101",
+    "width": 3
+   }
+  ],
+  "url": "https://www.google.com/search?q=L%E2%80%99Or%C3%A9al%20Paris%20Infallible%20Grip%2036H%20Eyeliner%20White"
+ },
+ {
+  "title": "Sweep on the base",
+  "product": "Natasha Denona Mini Rose Palette",
+  "shade": "Matte near-nude shade",
+  "where": "Lid, crease and almost to the brow",
+  "how": "Start on the lid. Blend up through the crease and out toward the brows. I like a little coverage here because I skipped concealer on my lids.",
+  "img": "",
+  "size": 7,
+  "color": "#b97c64",
+  "marks": [
+   {
+    "points": "54,88 65,86 78,91",
+    "width": 7
+   },
+   {
+    "points": "146,88 135,86 122,91",
+    "width": 7
+   }
+  ],
+  "url": "https://www.google.com/search?q=Natasha%20Denona%20Mini%20Rose%20Palette%20"
+ },
+ {
+  "title": "Add pink shimmer",
+  "product": "Natasha Denona Mini Rose Palette",
+  "shade": "Shimmery pink shade",
+  "where": "Center of each eyelid",
+  "how": "Tap just a little shiny pink onto the center of each lid. I like to keep it light.",
+  "img": "",
+  "size": 7,
+  "color": "#e66098",
+  "marks": [
+   {
+    "points": "64,91 71,91",
+    "width": 5
+   },
+   {
+    "points": "136,91 129,91",
+    "width": 5
+   }
+  ],
+  "url": "https://www.google.com/search?q=Natasha%20Denona%20Mini%20Rose%20Palette%20"
+ },
+ {
+  "title": "Set the brows",
+  "product": "Brow gel",
+  "shade": "",
+  "where": "Both brows",
+  "how": "I brush a little gel through my brows.",
+  "img": "",
+  "size": 7,
+  "color": "#664538",
+  "marks": [
+   {
+    "points": "45,85 62,78 83,84",
+    "width": 4
+   },
+   {
+    "points": "155,85 138,78 117,84",
+    "width": 4
+   }
+  ],
+  "url": ""
+ },
+ {
+  "title": "Define lashes",
+  "product": "Mascara",
+  "shade": "",
+  "where": "Lashes",
+  "how": "I finish the eyes with mascara.",
+  "img": "",
+  "size": 7,
+  "color": "#301b24",
+  "marks": [
+   {
+    "points": "50,98 64,93 75,94 83,99",
+    "width": 3
+   },
+   {
+    "points": "150,98 136,93 125,94 117,99",
+    "width": 3
+   }
+  ],
+  "url": ""
+ },
+ {
+  "title": "Tap on light",
+  "product": "MCoBeauty Highlight and Glow",
+  "shade": "",
+  "where": "Inner eyes, brow bones, nose and Cupid’s bow",
+  "how": "With a fingertip, tap highlighter at the inner corners and onto the inner lids. Add a little to the tip and bridge of your nose, right under the brows and on your Cupid’s bow.",
+  "img": "",
+  "size": 7,
+  "color": "#e0a33c",
+  "marks": [
+   {
+    "points": "84,100 79,94",
+    "width": 4
+   },
+   {
+    "points": "116,100 121,94",
+    "width": 4
+   },
+   {
+    "points": "100,125",
+    "width": 4
+   },
+   {
+    "points": "100,103 100,116",
+    "width": 4
+   },
+   {
+    "points": "53,87 63,83",
+    "width": 4
+   },
+   {
+    "points": "147,87 137,83",
+    "width": 4
+   },
+   {
+    "points": "96,142 100,144 104,142",
+    "width": 4
+   }
+  ],
+  "url": "https://www.google.com/search?q=MCoBeauty%20Highlight%20and%20Glow%20"
+ },
+ {
+  "title": "Buff it out",
+  "product": "NARS Light Reflecting Setting Powder",
+  "shade": "Translucent Crystal",
+  "where": "All over, especially where the powder sat",
+  "how": "I use a brush with the NARS powder to buff everything together, including the loose powder I left sitting while I did my eyes.",
+  "img": "",
+  "size": 7,
+  "color": "#bc946e",
+  "marks": [
+   {
+    "points": "80,108 54,112",
+    "width": 10
+   },
+   {
+    "points": "120,108 146,112",
+    "width": 10
+   },
+   {
+    "points": "67,136 53,123",
+    "width": 10
+   },
+   {
+    "points": "133,136 147,123",
+    "width": 10
+   },
+   {
+    "points": "100,66",
+    "width": 10
+   },
+   {
+    "points": "100,117",
+    "width": 10
+   },
+   {
+    "points": "100,169",
+    "width": 10
+   }
+  ],
+  "url": "https://www.google.com/search?q=NARS%20Light%20Reflecting%20Setting%20Powder%20Translucent%20Crystal"
+ },
+ {
+  "title": "Bring back the blush",
+  "product": "NARS Blush",
+  "shade": "Orgasm X",
+  "where": "High on both cheeks and a touch on the nose",
+  "how": "Go back over the liquid blush placements with powder blush. I do this last to make the color pop.",
+  "img": "",
+  "size": 7,
+  "color": "#db5467",
+  "marks": [
+   {
+    "points": "52,112 45,104",
+    "width": 8
+   },
+   {
+    "points": "148,112 155,104",
+    "width": 8
+   },
+   {
+    "points": "100,124",
+    "width": 8
+   }
+  ],
+  "url": "https://www.google.com/search?q=NARS%20Blush%20Orgasm%20X"
+ },
+ {
+  "title": "Set the look",
+  "product": "Urban Decay All Nighter Matte Setting Spray",
+  "shade": "",
+  "where": "Whole face",
+  "how": "I finish with a mist of setting spray over the whole look.",
+  "img": "",
+  "size": 7,
+  "color": "#9774ac",
+  "marks": [
+   {
+    "points": "73,60",
+    "width": 4
+   },
+   {
+    "points": "100,68",
+    "width": 4
+   },
+   {
+    "points": "127,60",
+    "width": 4
+   },
+   {
+    "points": "55,119",
+    "width": 4
+   },
+   {
+    "points": "77,132",
+    "width": 4
+   },
+   {
+    "points": "100,116",
+    "width": 4
+   },
+   {
+    "points": "123,132",
+    "width": 4
+   },
+   {
+    "points": "145,119",
+    "width": 4
+   },
+   {
+    "points": "100,170",
+    "width": 4
+   }
+  ],
+  "url": "https://www.google.com/search?q=Urban%20Decay%20All%20Nighter%20Matte%20Setting%20Spray%20"
+ }
+]}
 let look=gift||sample,draft
-if(!gift)try{look=JSON.parse(localStorage.withLove)||sample}catch{}
-const num=i=>String(i+1).padStart(2,'0'),buy=s=>/^https?:\/\//i.test(s.url)?'<a class="link" target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">View product ↗</a>':''
+if(!gift)try{look=JSON.parse(localStorage.rosyRoutine1)||sample}catch{}
+const num=i=>String(i+1).padStart(2,'0'),buy=s=>/^https?:\/\//i.test(s.url)?'<a class="link" target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+(s.url.includes('google.com/search')||s.url.includes('amazon.com/s?')?'Find product':'View product')+' ↗</a>':''
 const strokes=(width,...paths)=>paths.map(points=>({width,points}))
 const presets=[
  strokes(13,'100,52 100,62','100,92 100,119','70,123 84,132','130,123 116,132','100,166 100,169'),
@@ -55,7 +678,7 @@ const presets=[
 const colors=['#c78c59','#e25274','#361e2a','#c73959','#e7ab74','#a35f39','#f3b94a','#a96464','#c73959']
 const names=['Base','Blush','Lashes','Lips','Under eyes','Contour','Highlight','Lids','Blank']
 function initMap(s,i=8){s.marks=structuredClone(presets[i]);s.color=colors[i];s.size=7}
-sample.steps.forEach(initMap)
+
 look.steps.forEach((s,i)=>{if(!s.marks)initMap(s,i<4?i:8)})
 function half(){
 return `<path fill="#563033" stroke="none" d="M43 86Q54 75 63 76L82 81Q87 84 84 86L63 81Q55 80 43 86"/>
@@ -89,12 +712,12 @@ let l=look,t=esc(l.title).split(' ');document.title=l.title+' · With Love'
 $('main').innerHTML=`<div class="strip">${heart} A little makeup tutorial, just for you ${heart}</div>
 <nav><div><a href="#steps">The Steps</a><a href="#products">Products</a></div><a href="#" class="logo">With Love</a>${gift?'<a style="justify-self:end" href="#note">My note '+heart+'</a>':'<button onclick="edit()"><svg viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></svg>Edit look</button>'}</nav>
 <header><div class="intro"><div class="eyebrow">${l.steps.length} step${l.steps.length===1?'':'s'} &nbsp; · &nbsp; ${esc(l.time)}</div><h1>${t.slice(0,-1).join(' ')} <i>${t.at(-1)}</i></h1><p>${esc(l.description)}</p><button class="btn" onclick="step(0)">Start tutorial ${arrow}</button></div><div class="photo"><img src="${l.img}" alt="${esc(l.title)}"></div></header>
-<section id="steps"><div class="row"><h2>The Steps</h2><a class="small link" href="#products">View all products</a></div><div class="grid">${l.steps.map((s,i)=>`<button class="card" onclick="step(${i})"><div class="tile"><img src="${s.img}" alt=""><div class="mini">${face(s)}</div><span class="tag">Step ${num(i)}</span></div><div class="row"><h3>${esc(s.title)}</h3>${arrow}</div><span class="small">${esc(s.product)}</span></button>`).join('')}</div></section>
-<section id="products"><h2>Products Used</h2>${l.steps.map((s,i)=>s.product?`<article><img src="${s.img}" alt=""><div><strong>${esc(s.product)}</strong><br>${esc(s.shade||s.title)}</div>${buy(s)}</article>`:'').join('')}</section>
+<section id="steps"><div class="row"><h2>The Steps</h2><a class="small link" href="#products">View all products</a></div><div class="grid">${l.steps.map((s,i)=>`<button class="card" onclick="step(${i})"><div class="tile">${s.img?`<img src="${s.img}" alt=""><div class="mini">${face(s)}</div>`:face(s)}<span class="tag">Step ${num(i)}</span></div><div class="row"><h3>${esc(s.title)}</h3>${arrow}</div><span class="small">${esc(s.product)}</span></button>`).join('')}</div></section>
+<section id="products"><h2>Products Used</h2>${l.steps.map((s,i)=>s.product&&l.steps.findIndex(v=>v.product===s.product&&v.shade===s.shade)===i?`<article>${s.img?`<img src="${s.img}" alt="">`: `<span class="tagNumber">${num(i)}</span>`}<div><strong>${esc(s.product)}</strong><br>${esc(s.shade||s.title)}</div>${buy(s)}</article>`:'').join('')}</section>
 <section id="note">${heart}<p>${esc(l.note)}</p>${esc(l.signature)}</section>`
 }
 function show(label,html){modal.innerHTML='<div class="row"><span class="eyebrow">'+label+'</span><button class="close" aria-label="Close" onclick="modal.close()">×</button></div>'+html;modal.setAttribute('aria-label',label);if(!modal.open)modal.showModal();modal.scrollTop=0}
-function step(i){let s=look.steps[i],last=i===look.steps.length-1;show('Step '+num(i)+' of '+look.steps.length,`<h2>${esc(s.title)}</h2><div class="pair"><figure><img src="${s.img}" alt=""><figcaption><strong>${esc(s.product)}</strong><span>${esc(s.shade)}</span>${buy(s)}</figcaption></figure><figure>${face(s)}<figcaption><strong>Placement</strong><span>${esc(s.where||'')}</span></figcaption></figure></div><p>${esc(s.how)}</p><div class="row"><button onclick="${i?'step('+(i-1)+')':'modal.close()'}">${i?'Back':'Close'}</button><button class="btn" onclick="${last?"modal.close();$('#note').scrollIntoView()":'step('+(i+1)+')'}">${last?'Finish':'Next step'} ${arrow}</button></div>`)}
+function step(i){let s=look.steps[i],last=i===look.steps.length-1;show('Step '+num(i)+' of '+look.steps.length,`<h2>${esc(s.title)}</h2><div class="pair"><figure class="productInfo">${s.img?`<img src="${s.img}" alt="">`:""}<figcaption><strong>${esc(s.product)}</strong><span>${esc(s.shade)}</span>${buy(s)}</figcaption></figure><figure>${face(s)}<figcaption><strong>Placement</strong><span>${esc(s.where||'')}</span></figcaption></figure></div><p>${esc(s.how)}</p><div class="row"><button onclick="${i?'step('+(i-1)+')':'modal.close()'}">${i?'Back':'Close'}</button><button class="btn" onclick="${last?"modal.close();$('#note').scrollIntoView()":'step('+(i+1)+')'}">${last?'Finish':'Next step'} ${arrow}</button></div>`)}
 render()
 /* author */
 function mapEditor(s,i){return `<div class="map" id="map${i}"><h3>Product placement</h3>
@@ -124,7 +747,7 @@ function fields(s,i,labels){
 let ref=i<0?'draft':'draft.steps['+i+']'
 return Object.entries(labels).map(([key,label])=>{
 let attr=`oninput="${ref}.${key}=this.value" ${['title','time','how'].includes(key)?'required':''}`
-return '<label>'+label+(['description','note','how'].includes(key)?`<textarea ${attr}>${esc(s[key]||'')}</textarea>`:`<input ${attr} ${key==='url'?'type="url" pattern="https?://.+" placeholder="https://"':''} value="${esc(s[key]||'')}">`)+'</label>'}).join('')+`<label>${i<0?'Cover photo':'Product photo'}<input type="file" accept="image/*" onchange="photo(this,${ref})"></label><img style="height:75px;width:90px;margin:0" alt="" src="${s.img}">`
+return '<label>'+label+(['description','note','how'].includes(key)?`<textarea ${attr}>${esc(s[key]||'')}</textarea>`:`<input ${attr} ${key==='url'?'type="url" pattern="https?://.+" placeholder="https://"':''} value="${esc(s[key]||'')}">`)+'</label>'}).join('')+`<label>${i<0?'Cover photo':'Product photo'}<input type="file" accept="image/*" onchange="photo(this,${ref})"></label><img style="height:75px;width:90px;margin:0" alt="" src="${s.img||'cover.jpg'}" ${s.img?'':'hidden'}>`
 }
 function form(pos=0){
 show('Edit look',`<form onsubmit="save(event)"><div class="small">Save changes on this browser. Download a standalone HTML gift to send with your photos and note included.</div>${fields(draft,-1,{title:'Look name',time:'Time',description:'Introduction',note:'Gift note',signature:'Signature'})}
@@ -133,13 +756,13 @@ ${draft.steps.map((s,i)=>`<fieldset><legend>Step ${num(i)}</legend>${fields(s,i,
 function move(i,d){let a=draft.steps;if(!d&&!confirm('Remove this step?'))return;let s=a.splice(i,1)[0];if(d)a.splice(i+d,0,s);form(modal.scrollTop)}
 function add(){draft.steps.push({title:'',how:'',product:'',shade:'',url:'',img:'cover.jpg',where:'',marks:[],size:7,color:'#ce4768'});form(1e7);modal.querySelector('fieldset:last-of-type input').focus()}
 let loading=0
-async function photo(el,s){if(!el.files.length)return;loading++;try{let pic=await createImageBitmap(el.files[0]),c=document.createElement('canvas'),ratio=Math.min(1,(s===draft?1400:850)/Math.max(pic.width,pic.height));c.width=pic.width*ratio;c.height=pic.height*ratio;c.getContext('2d').drawImage(pic,0,0,c.width,c.height);s.img=c.toDataURL('image/jpeg',.83);el.parentElement.nextElementSibling.src=s.img;pic.close()}catch{alert('Try a JPG or PNG image.')}finally{loading--}}
+async function photo(el,s){if(!el.files.length)return;loading++;try{let pic=await createImageBitmap(el.files[0]),c=document.createElement('canvas'),ratio=Math.min(1,(s===draft?1400:850)/Math.max(pic.width,pic.height));c.width=pic.width*ratio;c.height=pic.height*ratio;c.getContext('2d').drawImage(pic,0,0,c.width,c.height);s.img=c.toDataURL('image/jpeg',.83);el.parentElement.nextElementSibling.hidden=false;el.parentElement.nextElementSibling.src=s.img;pic.close()}catch{alert('Try a JPG or PNG image.')}finally{loading--}}
 async function save(e){e.preventDefault();if(loading)return alert('Please wait for the photo to finish loading.')
 if(e.submitter.value==='download'){
 try{let copy=structuredClone(draft)
-await Promise.all([copy,...copy.steps].map(async s=>{if(s.img.startsWith('data:'))return;let res=await fetch(s.img);if(!res.ok)throw Error();let blob=await res.blob();s.img=await new Promise((ok,fail)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=fail;r.readAsDataURL(blob)})}))
+await Promise.all([copy,...copy.steps].map(async s=>{if(!s.img||s.img.startsWith('data:'))return;let res=await fetch(s.img);if(!res.ok)throw Error();let blob=await res.blob();s.img=await new Promise((ok,fail)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=fail;r.readAsDataURL(blob)})}))
 let html='<!doctype html><html>'+document.head.outerHTML+'<body><script type="application/json" id="data">'+JSON.stringify(copy).replaceAll('<','\\u003c')+'<\/script><main></main><dialog></dialog><script>'+document.getElementById("app").textContent.split('/* author */')[0]+'<\/script></body></html>'
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='With-Love.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch{alert('Unable to download. Check your connection and try again.')}return}
-try{localStorage.withLove=JSON.stringify(draft)}catch{return alert('Browser storage full or unavailable. Download your gift to keep a copy.')}
+try{localStorage.rosyRoutine1=JSON.stringify(draft)}catch{return alert('Browser storage full or unavailable. Download your gift to keep a copy.')}
 look=draft;render();modal.close()}
 </script></body></html>
